@@ -12,16 +12,30 @@ Both successfully retrieve weather data. The key difference is in **event search
 
 ### v1: Pre-encoded Strategy ❌
 
-- **Design**: Hardcoded search logic inside `search_events()` tool
+- **Design**: Hardcoded search logic inside search_events() tool
 - **LLM Role**: Single tool call - delegates all search strategy to the tool
 - **Tool Logic**: Tries 4 predefined queries in sequence until one succeeds
 - **Visibility**: Tool decisions are hidden from LLM reasoning chain
 
-```python
-# v1 has hardcoded fallback queries in search_events():
-queries = [
-    f"{city} events {date}",
-    f"what to do in {city}",
-    f"{city} concerts",
-    f"{city} nightlife"
-]
+### v07: LLM-driven Reasoning ✓
+
+- **Design**: LLM decides search strategy dynamically
+- **LLM Role**: Active reasoning - interprets task and selects appropriate tool calls
+- **Tool Logic**: Simple, single-purpose functions (no hardcoded fallbacks)
+- **Visibility**: Full reasoning chain visible in LLM's thought process
+
+## Key Insights
+
+| Aspect | v1 (Pre-encoded) | v07 (LLM-driven) |
+|--------|------------------|------------------|
+| **Decision Making** | Tool controls logic | LLM controls logic |
+| **Flexibility** | Rigid, predefined paths | Adaptive, contextual |
+| **Debugging** | Hidden in tool code | Visible in reasoning |
+| **Maintenance** | Update tool code | Update prompts/tools |
+
+## Usage
+
+```bash
+export ANTHROPIC_API_KEY="your-key-here"
+python v1.py  # Pre-encoded strategy
+python v07.py # LLM-driven strategy
